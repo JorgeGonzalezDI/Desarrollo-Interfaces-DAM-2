@@ -1,4 +1,25 @@
-# M10.2. JSX con React — Proyecto de Demostración para el Aula
+# M10.2 JSX con React — Evolución a prototipo (React y PR)
+
+**Autor:** Jorge González Gómez · 2º DAM · Desarrollo de Interfaces (0488) · Instituto de FP Nebrija · 2026/2027
+
+**Aplicación desplegada:** (enlace de Vercel en la entrega)
+
+## Mejoras implementadas (10 tickets del backlog)
+
+| Ticket | Archivo | Qué se ha hecho |
+|---|---|---|
+| 01 | `App.jsx`, `index.css` | Botón de tema claro/oscuro (clase CSS en el contenedor) y pie con nombre, módulo y año dinámico |
+| 02 | `01_SintaxisYFragmentos.jsx` | Input controlado con `useState`; error con `role="alert"` (< 3 caracteres) y saludo en tiempo real |
+| 03 | `02_ExpresionesYEstilos.jsx` | `<select>` de IVA (21/10/4 %), descuento 0-50 % y desglose con 2 decimales; total en verde si hay descuento |
+| 04 | `03_RenderizadoCondicional.jsx` | Corregida la trampa del 0 (`Boolean(n) && …`), botón «Marcar todas como leídas» deshabilitado a 0 y mensaje de estado vacío |
+| 05 | `04_ListasYKeys.jsx` | Control de duplicados sin distinguir mayúsculas, buscador por nombre/código y contador «Mostrando X de Y módulos» |
+| 06 | `05_EventosYSeguridadXSS.jsx` | Historial de los últimos 5 eventos con `.map()` y `key` única, «Limpiar historial» y 3 payloads XSS de prueba. Corregido el literal original (comillas anidadas) |
+| 07 | `06_DemoIntegradora.jsx` | Buscador por nombre combinable con «Solo aprobados», ordenación (nota ↓, nota ↑, nombre A–Z) y estado vacío |
+| 08 | `06_DemoIntegradora.jsx` | `EXPEDIENTES` pasa a estado; formulario controlado de alta (nombre, nota 0-10, módulos por comas) |
+| 09 | `ResumenKPIs.jsx` | Componente con props: total, nota media (2 decimales) y % de aprobados, recalculados con filtros y altas |
+| 10 | `06_DemoIntegradora.jsx` | Persistencia en `localStorage` y «Restablecer datos iniciales»; consola sin errores ni avisos de `key`; `npm run build` OK |
+
+## Proyecto base
 
 Proyecto educativo en **React 18 + Vite** diseñado para explicar paso a paso todas las características de **JSX (JavaScript XML)** directamente desde Visual Studio Code.
 
