@@ -74,10 +74,10 @@ export default function RenderizadoCondicional() {
           </p>
 
           <p>
-            <strong>Incorrecto</strong> (<code className="code-inline">notificaciones &amp;&amp; ...</code>):{' '}
-            {/* BUG INTENCIONADO CON FINES DIDÁCTICOS: cuando vale 0, pinta "0" */}
+            <strong>Antes incorrecto, ya corregido</strong> (<code className="code-inline">Boolean(notificaciones) &amp;&amp; ...</code>):{' '}
+            {/* Ticket 04: el bug pintaba "0" porque 0 && X devuelve 0. Ahora la condición es booleana */}
             <span style={{ color: '#f87171', fontWeight: 'bold' }}>
-              {notificaciones && <span>Tienes {notificaciones} avisos</span>}
+              {Boolean(notificaciones) && <span>Tienes {notificaciones} avisos</span>}
             </span>
           </p>
 
@@ -87,6 +87,21 @@ export default function RenderizadoCondicional() {
               {notificaciones > 0 && <span>Tienes {notificaciones} avisos</span>}
             </span>
           </p>
+
+          {/* Ticket 04: estado vacío y botón deshabilitado cuando no hay avisos */}
+          {notificaciones === 0 ? (
+            <p className="ok-text" role="status">Estás al día. No tienes notificaciones pendientes</p>
+          ) : null}
+          <div className="btn-row">
+            <button
+              type="button"
+              className="btn"
+              disabled={notificaciones === 0}
+              onClick={() => setNotificaciones(0)}
+            >
+              Marcar todas como leídas
+            </button>
+          </div>
         </div>
       </div>
 
