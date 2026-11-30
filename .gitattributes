@@ -1,0 +1,9 @@
+# Ficheros binarios: git no debe tocar sus saltos de linea
+*.pdf binary
+*.png binary
+*.jpg binary
+*.webp binary
+*.ico binary
+*.zip binary
+*.docx binary
+*.sh text eol=lf
