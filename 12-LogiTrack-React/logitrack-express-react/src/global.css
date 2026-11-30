@@ -1,0 +1,31 @@
+/* Texto solo para lectores de pantalla */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* WCAG 2.4.7: foco de teclado siempre visible */
+*:focus-visible {
+  outline: 3px solid #facc15;
+  outline-offset: 2px;
+}
+
+/* Ergonomía táctil: botones de al menos 48 px de alto */
+ion-button {
+  min-height: 48px;
+}
+
+/* Toast con contraste >= 7:1 */
+ion-toast.industrial-toast {
+  --background: #1e293b;
+  --color: #ffffff;
+  --border-radius: 10px;
+  font-weight: 600;
+}
