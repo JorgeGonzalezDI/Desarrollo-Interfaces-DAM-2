@@ -21,19 +21,31 @@ const SECCIONES = [
 
 export default function App() {
   const [activa, setActiva] = useState('01');
+  // Ticket 01: tema claro/oscuro. Se guarda en el estado y cambia una clase CSS del contenedor
+  const [modoOscuro, setModoOscuro] = useState(true);
 
   // Localizamos dinámicamente el componente a renderizar según la pestaña activa
   const seccionActual = SECCIONES.find((sec) => sec.id === activa);
   const ComponenteActivo = seccionActual.componente;
 
   return (
-    <div className="layout">
+    <div className={`layout ${modoOscuro ? 'tema-oscuro' : 'tema-claro'}`}>
       <header className="header">
         <div>
           <h1>M10.2. JSX (JavaScript XML) con React</h1>
           <p>Demostración interactiva para exposición en clase · Abre los archivos de src/components/ en VS Code</p>
         </div>
-        <span className="pill">React 18 + Vite</span>
+        <div className="btn-row" style={{ marginTop: 0, alignItems: 'center' }}>
+          <span className="pill">React 18 + Vite</span>
+          <button
+            type="button"
+            className="btn btn-secondary"
+            aria-pressed={!modoOscuro}
+            onClick={() => setModoOscuro((prev) => !prev)}
+          >
+            {modoOscuro ? '☀️ Modo claro' : '🌙 Modo oscuro'}
+          </button>
+        </div>
       </header>
 
       {/* Navegación generada dinámicamente con .map() y key única */}
@@ -54,6 +66,11 @@ export default function App() {
       <main>
         <ComponenteActivo />
       </main>
+
+      {/* Ticket 01: pie corporativo con el año calculado en tiempo de ejecución */}
+      <footer className="footer">
+        Jorge González Gómez · Desarrollo de Interfaces (0488) · 2º DAM · {new Date().getFullYear()}
+      </footer>
     </div>
   );
 }
