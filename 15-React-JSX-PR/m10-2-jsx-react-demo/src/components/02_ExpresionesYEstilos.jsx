@@ -16,10 +16,31 @@ import { useState } from 'react';
 
 const formatearEuros = (cantidad) => `${cantidad.toFixed(2)} €`;
 
+// Ticket 03: tipos de IVA disponibles
+const TIPOS_IVA = [
+  { id: 'general', etiqueta: 'General (21%)', valor: 0.21 },
+  { id: 'reducido', etiqueta: 'Reducido (10%)', valor: 0.1 },
+  { id: 'superreducido', etiqueta: 'Superreducido (4%)', valor: 0.04 }
+];
+
 export default function ExpresionesYEstilos() {
   const [precioBase, setPrecioBase] = useState(100);
   const [colorDestacado, setColorDestacado] = useState('#38bdf8');
-  const IVA = 0.21;
+  const [tipoIva, setTipoIva] = useState('general');
+  const [descuento, setDescuento] = useState(0);
+
+  // Ticket 03: desglose fiscal (todo son expresiones derivadas del estado)
+  const IVA = TIPOS_IVA.find((t) => t.id === tipoIva).valor;
+  const importeDescontado = precioBase * (descuento / 100);
+  const baseImponible = precioBase - importeDescontado;
+  const cuotaIva = baseImponible * IVA;
+  const totalFinal = baseImponible + cuotaIva;
+
+  // Limita el descuento al rango 0-50 aunque se escriba otro número
+  const cambiarDescuento = (valor) => {
+    const n = Number(valor) || 0;
+    setDescuento(Math.min(50, Math.max(0, n)));
+  };
 
   // Objeto de estilos dinámico en JavaScript
   const estiloTarjetaDinamica = {
@@ -49,14 +70,54 @@ export default function ExpresionesYEstilos() {
             onChange={(e) => setPrecioBase(Number(e.target.value) || 0)}
           />
 
+          <label htmlFor="iva-select">Tipo de IVA:</label>
+          <select
+            id="iva-select"
+            className="input"
+            value={tipoIva}
+            onChange={(e) => setTipoIva(e.target.value)}
+          >
+            {TIPOS_IVA.map((t) => (
+              <option key={t.id} value={t.id}>
+                {t.etiqueta}
+              </option>
+            ))}
+          </select>
+
+          <label htmlFor="descuento-input">Descuento comercial (%) entre 0 y 50:</label>
+          <input
+            id="descuento-input"
+            type="number"
+            min="0"
+            max="50"
+            className="input"
+            value={descuento}
+            onChange={(e) => cambiarDescuento(e.target.value)}
+          />
+
           <ul className="list">
             <li className="list-item">
-              <span>Operación matemática directa:</span>
-              <strong>{precioBase * IVA} € (IVA 21%)</strong>
+              <span>Precio base:</span>
+              <strong>{formatearEuros(precioBase)}</strong>
             </li>
             <li className="list-item">
-              <span>Llamada a función:</span>
-              <strong>{formatearEuros(precioBase * (1 + IVA))}</strong>
+              <span>Importe descontado ({descuento}%):</span>
+              <strong>- {formatearEuros(importeDescontado)}</strong>
+            </li>
+            <li className="list-item">
+              <span>Base imponible:</span>
+              <strong>{formatearEuros(baseImponible)}</strong>
+            </li>
+            <li className="list-item">
+              <span>Cuota de IVA ({Math.round(IVA * 100)}%):</span>
+              <strong>{formatearEuros(cuotaIva)}</strong>
+            </li>
+            <li className="list-item">
+              <span>Total final:</span>
+              {/* Si hay descuento, el total se resalta en verde con style={{ }} */}
+              <strong style={descuento > 0 ? { color: '#10b981', fontSize: '1.1rem' } : undefined}>
+                {formatearEuros(totalFinal)}
+              </strong>
             </li>
             <li className="list-item">
               <span>Valores ignorados (true/false/null):</span>
