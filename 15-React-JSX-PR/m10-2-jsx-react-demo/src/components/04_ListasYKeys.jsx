@@ -21,15 +21,32 @@ const MODULOS_INICIALES = [
 export default function ListasYKeys() {
   const [modulos, setModulos] = useState(MODULOS_INICIALES);
   const [nuevoNombre, setNuevoNombre] = useState('');
+  // Ticket 05: aviso de duplicados y buscador
+  const [error, setError] = useState('');
+  const [busqueda, setBusqueda] = useState('');
+
+  const termino = busqueda.trim().toLowerCase();
+  const modulosFiltrados = modulos.filter(
+    (m) => m.nombre.toLowerCase().includes(termino) || m.codigo.toLowerCase().includes(termino)
+  );
 
   const agregarModulo = (e) => {
     e.preventDefault();
-    if (!nuevoNombre.trim()) return;
+    const nombre = nuevoNombre.trim();
+    if (!nombre) return;
+
+    // Ticket 05: no se permiten nombres repetidos (sin distinguir mayúsculas)
+    const existe = modulos.some((m) => m.nombre.toLowerCase() === nombre.toLowerCase());
+    if (existe) {
+      setError(`El módulo "${nombre}" ya existe en la lista.`);
+      return;
+    }
+    setError('');
 
     const nuevo = {
       id: `mod-${Date.now()}`, // ID único estable (mejor que usar el índice del array)
       codigo: 'OPT',
-      nombre: nuevoNombre.trim(),
+      nombre,
       horas: 60
     };
     // Insertamos al principio para demostrar que React conserva la identidad de cada fila
@@ -60,7 +77,10 @@ export default function ListasYKeys() {
           style={{ flex: '1 1 260px', marginTop: 0 }}
           placeholder="Añadir nuevo módulo al principio de la lista..."
           value={nuevoNombre}
-          onChange={(e) => setNuevoNombre(e.target.value)}
+          onChange={(e) => {
+            setNuevoNombre(e.target.value);
+            setError('');
+          }}
         />
         <button type="submit" className="btn">Añadir módulo</button>
         <button type="button" className="btn btn-secondary" onClick={invertirOrden}>
@@ -68,8 +88,30 @@ export default function ListasYKeys() {
         </button>
       </form>
 
+      {error && (
+        <p role="alert" className="error-text">
+          {error}
+        </p>
+      )}
+
+      <label htmlFor="buscar-modulo" style={{ display: 'block', marginTop: '1rem' }}>
+        Buscar por nombre o código:
+      </label>
+      <input
+        id="buscar-modulo"
+        type="search"
+        className="input"
+        placeholder="Ej.: interfaces o PSP"
+        value={busqueda}
+        onChange={(e) => setBusqueda(e.target.value)}
+      />
+
+      <p className="subtitle" style={{ marginTop: '0.75rem' }} aria-live="polite">
+        Mostrando {modulosFiltrados.length} de {modulos.length} módulos
+      </p>
+
       <ul className="list">
-        {modulos.map((modulo) => (
+        {modulosFiltrados.map((modulo) => (
           // [CLAVE EXPOSICIÓN] La `key` va siempre en el elemento raíz del `.map()`
           <li key={modulo.id} className="list-item">
             <div>
