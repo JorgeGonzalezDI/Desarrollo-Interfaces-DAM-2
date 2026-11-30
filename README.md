@@ -101,10 +101,11 @@ Generado a partir del historial de Git con `node actualizar-registro.mjs`: cada 
 con su fecha y hora reales.
 
 <!-- REGISTRO:INICIO -->
-**79 commits** en **16 días de trabajo**, del 25-09-2026 al 11-11-2026 (lo más reciente arriba).
+**80 commits** en **17 días de trabajo**, del 25-09-2026 al 30-11-2026 (lo más reciente arriba).
 
 | Fecha | Hora | Trabajo realizado |
 |---|---|---|
+| **30-11-2026** | 19:49 | Actividad 2: LogiTrack Express (Ionic + Angular) con Docker, LocalStack y CI/CD |
 | **11-11-2026** | 15:48 | Merge de app-gestion-roles en main: 09 App Gestion Roles |
 |  | 15:43 | 09 App Gestion Roles: README, datos de demo y fila en el README principal |
 |  | 15:43 | 09 App Gestion Roles: app completa (login, productos, formulario, admin de roles y estilos) |
