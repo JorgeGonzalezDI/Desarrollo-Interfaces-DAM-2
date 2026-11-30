@@ -1,0 +1,86 @@
+# =============================================================================
+# CI/CD - Actividad 2 LogiTrack Express (Ionic + Angular)
+# Autor: Jorge González Gómez (2º DAM, Nebrija)
+#
+#  CI  1) build-test:      npm ci + build de producción (TypeScript strict) + artefacto www/
+#  CI  2) docker-aws-emu:  imagen Docker (Nginx), LocalStack (S3 emulado),
+#                          despliegue en S3 y pruebas de humo con curl
+#  CD  3) Vercel:          integración Git de Vercel -> cada push a main publica producción
+# =============================================================================
+name: Actividad 2 - LogiTrack CI/CD
+
+on:
+  push:
+    branches: [main, actividad-2-logitrack]
+    paths:
+      - "14-Actividad2-LogiTrack-Angular/**"
+      - ".github/workflows/actividad2-logitrack-ci-cd.yml"
+  pull_request:
+    paths:
+      - "14-Actividad2-LogiTrack-Angular/**"
+  workflow_dispatch:
+
+defaults:
+  run:
+    working-directory: 14-Actividad2-LogiTrack-Angular/logitrack-express
+
+jobs:
+  build-test:
+    name: Build y tipado estricto
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: 14-Actividad2-LogiTrack-Angular/logitrack-express/package-lock.json
+
+      - name: Instalar dependencias (npm ci = versiones exactas del lock)
+        run: npm ci --no-audit --no-fund
+
+      - name: Comprobar tipos (tsc strict)
+        run: npx tsc -p tsconfig.app.json --noEmit
+
+      - name: Build de producción
+        run: npm run build
+
+      - name: Guardar la build como artefacto
+        uses: actions/upload-artifact@v4
+        with:
+          name: logitrack-www
+          path: 14-Actividad2-LogiTrack-Angular/logitrack-express/www
+
+  docker-aws-emulator:
+    name: Docker + LocalStack (S3) + smoke test
+    needs: build-test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Construir imagen y arrancar web + LocalStack
+        run: docker compose up -d --build web localstack
+
+      - name: Esperar a que LocalStack esté sano
+        run: |
+          for i in $(seq 1 30); do
+            curl -sf http://localhost:4566/_localstack/health && break
+            sleep 2
+          done
+
+      - name: Desplegar www/ en el S3 emulado
+        run: docker compose --profile deploy run --rm s3-deploy
+
+      - name: Pruebas de humo (Nginx y S3)
+        run: bash scripts/smoke-test.sh
+
+      - name: Estado de los contenedores
+        if: always()
+        run: |
+          docker compose ps
+          docker images logitrack-express
+
+      - name: Apagar el entorno
+        if: always()
+        run: docker compose down -v

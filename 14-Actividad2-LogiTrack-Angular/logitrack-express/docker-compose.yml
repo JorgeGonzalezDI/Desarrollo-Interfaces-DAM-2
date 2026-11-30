@@ -1,0 +1,47 @@
+# =============================================================================
+# Despliegue LOCAL con Docker + emulador de AWS (LocalStack)
+#   docker compose up -d --build web localstack   -> web en http://localhost:8080
+#   docker compose run --rm s3-deploy             -> sube www/ al S3 emulado
+# Web en S3: http://localhost:4566/logitrack-express/index.html
+# =============================================================================
+services:
+  # Web servida por Nginx (etapa "runtime" del Dockerfile)
+  web:
+    build:
+      context: .
+      target: runtime
+    image: logitrack-express:latest
+    container_name: logitrack-web
+    ports:
+      - "8080:80"
+
+  # Emulador de AWS (S3). Versión fijada: la 3.8 es la community sin token
+  localstack:
+    image: localstack/localstack:3.8
+    container_name: logitrack-localstack
+    ports:
+      - "4566:4566"
+    environment:
+      - SERVICES=s3
+      - AWS_DEFAULT_REGION=eu-west-1
+    healthcheck:
+      test: ["CMD", "curl", "-sf", "http://localhost:4566/_localstack/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  # Job de despliegue: AWS CLI apuntando al emulador (no a AWS real)
+  s3-deploy:
+    build:
+      context: .
+      target: s3-deploy
+    profiles: ["deploy"]
+    depends_on:
+      localstack:
+        condition: service_healthy
+    environment:
+      - AWS_ACCESS_KEY_ID=test
+      - AWS_SECRET_ACCESS_KEY=test
+      - AWS_DEFAULT_REGION=eu-west-1
+      - AWS_ENDPOINT_URL=http://localstack:4566
+      - BUCKET=logitrack-express
