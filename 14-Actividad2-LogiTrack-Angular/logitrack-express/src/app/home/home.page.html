@@ -89,7 +89,7 @@
           <ion-item-options side="start">
             <ion-item-option
               class="slide-option slide-option--inspect"
-              [attr.aria-label]="'Deslizar para inspeccionar ' + pkg.trackingCode"
+              [attr.aria-label]="'Inspeccionar ' + pkg.trackingCode"
               (click)="handleSlideAction(pkg.id, 'INSPECTED', slidingItem)"
             >
               <ion-icon slot="top" name="checkmark-done-outline" aria-hidden="true"></ion-icon>
@@ -100,7 +100,7 @@
           <ion-item-options side="end">
             <ion-item-option
               class="slide-option slide-option--reject"
-              [attr.aria-label]="'Deslizar para rechazar ' + pkg.trackingCode"
+              [attr.aria-label]="'Rechazar ' + pkg.trackingCode"
               (click)="handleSlideAction(pkg.id, 'REJECTED', slidingItem)"
             >
               <ion-icon slot="top" name="close-outline" aria-hidden="true"></ion-icon>

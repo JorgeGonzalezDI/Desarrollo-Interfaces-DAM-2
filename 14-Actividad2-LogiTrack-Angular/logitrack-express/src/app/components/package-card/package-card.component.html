@@ -64,7 +64,7 @@
       class="action-btn action-btn--inspect"
       fill="solid"
       [disabled]="packageData().status === 'INSPECTED'"
-      [attr.aria-label]="'Marcar paquete ' + packageData().trackingCode + ' como inspeccionado'"
+      [attr.aria-label]="'Inspeccionar paquete ' + packageData().trackingCode"
       (click)="emitStatus('INSPECTED')"
     >
       <ion-icon slot="start" name="checkmark-circle-outline" aria-hidden="true"></ion-icon>
@@ -76,7 +76,7 @@
       class="action-btn action-btn--reject"
       fill="solid"
       [disabled]="packageData().status === 'REJECTED'"
-      [attr.aria-label]="'Marcar paquete ' + packageData().trackingCode + ' como rechazado'"
+      [attr.aria-label]="'Rechazar paquete ' + packageData().trackingCode"
       (click)="emitStatus('REJECTED')"
     >
       <ion-icon slot="start" name="close-circle-outline" aria-hidden="true"></ion-icon>

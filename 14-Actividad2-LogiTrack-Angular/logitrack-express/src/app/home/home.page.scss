@@ -51,8 +51,11 @@
 
   ion-segment-button {
     --color: #cbd5e1;
+    /* Tarea 4 (WCAG 1.4.3): en modo md el seleccionado no tiene fondo propio, así que
+       #0b1120 sobre #1e293b daba 1.28:1. Ahora el botón activo se rellena de azul (≈ 9:1). */
     --color-checked: #0b1120;
-    --indicator-color: #38bdf8;
+    --background-checked: #38bdf8;
+    --indicator-color: #f8fafc;
     min-height: 44px;
     font-weight: 700;
     text-transform: none;
