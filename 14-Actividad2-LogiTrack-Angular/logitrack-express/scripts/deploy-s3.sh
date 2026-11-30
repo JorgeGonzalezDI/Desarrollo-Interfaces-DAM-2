@@ -19,7 +19,7 @@ aws s3api put-bucket-policy --bucket "${BUCKET}" --policy "{
 }"
 
 # 4) Sincronizar los ficheros compilados
-aws s3 sync /www "s3://${BUCKET}" --delete
+aws s3 sync "${WWW_DIR:-/www}" "s3://${BUCKET}" --delete --no-progress
 
 # 5) Comprobación
 aws s3 ls "s3://${BUCKET}" --recursive --human-readable --summarize | tail -n 5

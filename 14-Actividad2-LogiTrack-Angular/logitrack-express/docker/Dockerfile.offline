@@ -1,0 +1,9 @@
+# Variante para entornos SIN acceso a Docker Hub (p. ej. redes con proxy):
+# la base es una imagen local con solo el binario de Node (docker import) y la
+# build se hace fuera (npm run build). La imagen oficial es ../Dockerfile.
+FROM local/node22-min:offline
+WORKDIR /app
+COPY www /app/www
+COPY docker/static-server.mjs /app/server.mjs
+EXPOSE 80
+CMD ["/usr/local/bin/node", "/app/server.mjs"]
